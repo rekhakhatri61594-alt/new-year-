@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090817">
+<title>New Year 2027 • Khatri Hhh</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--gold:#f8d994;--pink:#ffb6d9;--muted:#c9c4da}
+  body{
+    min-height:100vh;display:grid;place-items:center;overflow:hidden;
+    color:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(ellipse at 18% 18%,rgba(133,91,190,.30),transparent 34%),
+      radial-gradient(ellipse at 82% 75%,rgba(205,103,156,.20),transparent 36%),
+      linear-gradient(135deg,#080817 0%,#17102d 52%,#090817 100%);
+  }
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;
+    background-image:radial-gradient(#fff 0.7px,transparent .8px);
+    background-size:38px 38px;mask-image:linear-gradient(transparent,#000 18%,#000 85%,transparent)}
+  .glow{position:fixed;width:340px;height:340px;border-radius:50%;filter:blur(90px);opacity:.22;pointer-events:none}
+  .glow.one{background:#a77bff;top:-130px;left:-100px}
+  .glow.two{background:#ff75b9;right:-150px;bottom:-130px}
+  .card{
+    width:min(92vw,760px);padding:clamp(30px,7vw,68px) 22px;text-align:center;
+    border:1px solid rgba(255,255,255,.16);border-radius:30px;
+    background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));
+    box-shadow:0 25px 90px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.12);
+    backdrop-filter:blur(18px);position:relative;z-index:1
+  }
+  .eyebrow{letter-spacing:.34em;text-transform:uppercase;font-size:.7rem;color:var(--pink);margin-bottom:22px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(3.2rem,11vw,6.8rem);line-height:.95;letter-spacing:-.055em}
+  h1 span{display:block;color:var(--gold);font-style:italic;text-shadow:0 0 35px rgba(248,217,148,.18)}
+  .sub{color:var(--muted);font-size:clamp(.88rem,2.4vw,1rem);margin:22px auto 34px;max-width:420px;line-height:1.7}
+  .timer{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2vw,16px);max-width:570px;margin:auto}
+  .unit{padding:18px 5px 15px;border:1px solid rgba(255,255,255,.13);border-radius:17px;background:rgba(8,7,24,.35)}
+  .num{font-variant-numeric:tabular-nums;font-size:clamp(1.8rem,6vw,3.2rem);font-weight:600;letter-spacing:-.05em;color:#fff}
+  .label{margin-top:5px;color:#aaa3c0;font-size:.62rem;letter-spacing:.19em;text-transform:uppercase}
+  .message{min-height:26px;margin:28px 0 0;color:var(--gold);font-family:Georgia,serif;font-style:italic;font-size:1.05rem}
+  .signature{margin-top:35px;color:rgba(255,255,255,.48);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+  .spark{position:fixed;pointer-events:none;color:rgba(255,255,255,.75);animation:twinkle 3s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
+  .confetti{position:fixed;top:-20px;width:6px;height:12px;opacity:.8;animation:fall linear forwards;z-index:3}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
+  @media(max-width:420px){.card{padding:42px 13px;border-radius:23px}.unit{padding:14px 2px}.label{letter-spacing:.1em;font-size:.55rem}}
+</style>
+</head>
+<body>
+<div class="glow one"></div><div class="glow two"></div>
+<main class="card">
+  <div class="eyebrow">A fresh chapter begins</div>
+  <h1>New Year <span>2027</span></h1>
+  <p class="sub">A little more hope, a little more magic, and 365 new chances to make it count.</p>
+  <section class="timer" aria-label="Countdown to New Year 2027">
+    <div class="unit"><div class="num" id="days">00</div><div class="label">Days</div></div>
+    <div class="unit"><div class="num" id="hours">00</div><div class="label">Hours</div></div>
+    <div class="unit"><div class="num" id="minutes">00</div><div class="label">Minutes</div></div>
+    <div class="unit"><div class="num" id="seconds">00</div><div class="label">Seconds</div></div>
+  </section>
+  <div class="message" id="message">The best is yet to come ✦</div>
+  <div class="signature">Made with ✦ by Khatri Hhh</div>
+</main>
+<script>
+  // Midnight at the start of 1 January 2027, India Standard Time (UTC+05:30).
+  const target = new Date("2027-01-01T00:00:00+05:30").getTime();
+  const ids = ["days","hours","minutes","seconds"];
+  function update(){
+    let diff = Math.max(0, target - Date.now());
+    const values = [
+      Math.floor(diff / 86400000),
+      Math.floor(diff / 3600000) % 24,
+      Math.floor(diff / 60000) % 60,
+      Math.floor(diff / 1000) % 60
+    ];
+    ids.forEach((id,i)=>document.getElementById(id).textContent=String(values[i]).padStart(2,"0"));
+    if(diff===0){
+      document.querySelector("h1").innerHTML='Happy New <span>Year!</span>';
+      document.querySelector(".sub").textContent="Welcome, 2027. May this chapter be unforgettable.";
+      document.getElementById("message").textContent="Here’s to new beginnings ✨";
+      if(!window.partyStarted){window.partyStarted=true;party();}
+    }
+  }
+  function party(){
+    for(let i=0;i<110;i++){
+      const bit=document.createElement("i");bit.className="confetti";
+      bit.style.left=Math.random()*100+"vw";
+      bit.style.animationDuration=(3+Math.random()*5)+"s";
+      bit.style.animationDelay=Math.random()*2+"s";
+      bit.style.background=["#f8d994","#ffb6d9","#bca7ff","#ffffff"][i%4];
+      document.body.appendChild(bit);setTimeout(()=>bit.remove(),10000);
+    }
+  }
+  for(let i=0;i<34;i++){
+    const s=document.createElement("span");s.className="spark";s.textContent="✦";
+    s.style.left=Math.random()*100+"vw";s.style.top=Math.random()*100+"vh";
+    s.style.fontSize=(7+Math.random()*10)+"px";s.style.animationDelay=Math.random()*3+"s";
+    document.body.appendChild(s);
+  }
+  update();setInterval(update,1000);
+</script>
+</body>
+</html>
